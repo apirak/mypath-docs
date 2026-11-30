@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://mypath-docs.apirak.com',
 	integrations: [
 		starlight({
 			title: 'คู่มือพี่ MyPath',
