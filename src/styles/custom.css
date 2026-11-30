@@ -1,0 +1,79 @@
+/* MyPath Staff Docs theme — mirrors MyPath-V3 tokens (resources/src/app.css,
+   docs/design-system.md): shadcn neutral greys, logo blue as accent,
+   logo yellow for decoration only, Sarabun for Thai and Latin. */
+
+:root {
+  --sl-font: 'Sarabun', ui-sans-serif, system-ui, sans-serif;
+  --sl-line-height-headings: 1.35;
+  --mp-highlight: oklch(0.862 0.17 88.5);
+  --mp-highlight-fg: oklch(0.205 0 0);
+}
+
+/* Light (Starlight: white = strongest text, black = page surface) */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  --sl-color-white: oklch(0.145 0 0);
+  --sl-color-gray-1: oklch(0.205 0 0);
+  --sl-color-gray-2: oklch(0.3 0 0);
+  --sl-color-gray-3: oklch(0.52 0 0);
+  --sl-color-gray-4: oklch(0.64 0 0);
+  --sl-color-gray-5: oklch(0.922 0 0);
+  --sl-color-gray-6: oklch(0.97 0 0);
+  --sl-color-gray-7: oklch(0.985 0 0);
+  --sl-color-black: oklch(1 0 0);
+
+  --sl-color-accent-low: oklch(0.96 0.025 256.4);
+  --sl-color-accent: oklch(0.56 0.2 256.4);
+  --sl-color-accent-high: oklch(0.38 0.13 256.4);
+}
+
+/* Dark */
+:root,
+::backdrop {
+  --sl-color-white: oklch(0.985 0 0);
+  --sl-color-gray-1: oklch(0.92 0 0);
+  --sl-color-gray-2: oklch(0.82 0 0);
+  --sl-color-gray-3: oklch(0.72 0 0);
+  --sl-color-gray-4: oklch(0.52 0 0);
+  --sl-color-gray-5: oklch(0.32 0 0);
+  --sl-color-gray-6: oklch(0.205 0 0);
+  --sl-color-black: oklch(0.145 0 0);
+
+  --sl-color-accent-low: oklch(0.28 0.05 256.4);
+  --sl-color-accent: oklch(0.72 0.15 256.4);
+  --sl-color-accent-high: oklch(0.9 0.05 256.4);
+}
+
+/* Highlight marker, like the app's yellow underline: <mark>คำ</mark> */
+.sl-markdown-content mark {
+  background: var(--mp-highlight);
+  color: var(--mp-highlight-fg);
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+}
+
+/* Placeholder for a screenshot slot not captured yet (Screenshot.astro) */
+.screenshot-placeholder {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 2px dashed var(--sl-color-gray-5);
+  border-radius: 0.625rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  display: grid;
+  gap: 0.35rem;
+}
+.screenshot-name {
+  font-family: var(--__sl-font-mono);
+  color: var(--sl-color-accent);
+}
+
+/* "พี่เห็น / น้องเห็น" side-by-side figures */
+.view-pair {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+.view-pair > * {
+  margin: 0 !important;
+}

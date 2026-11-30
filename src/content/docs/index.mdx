@@ -1,40 +1,72 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: คู่มือพี่ MyPath
+description: คู่มือสำหรับพี่ Staff ใช้ MyPath สร้าง Path ดูแลน้อง และตอบคำถามน้องได้ทันที
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: สำหรับพี่ Staff ใช้สร้าง Path ของตัวเอง ดูแลแผนของน้อง และตอบคำถามน้องได้ เพราะรู้ว่าน้องเห็นหน้าจอแบบไหน
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/logo.svg
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: เริ่มใช้ใน 10 นาที
+      link: /start/quick-start/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
+    - text: มีอะไรใหม่
+      link: /release-notes/
+      icon: rocket
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-## Next steps
+## วันนี้พี่อยากทำอะไร
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+<CardGrid>
+	<LinkCard
+		title="น้องทักมาถามเรื่องแผน"
+		description="เปิดหน้าน้อง ดูแผนเดียวกับที่น้องเห็น แล้วตอบได้ในไม่กี่วินาที"
+		href="/students/detail/"
+	/>
+	<LinkCard
+		title="เพิ่งคุยกับน้องเสร็จ"
+		description="จดบันทึกการดูแลและวันติดตามครั้งถัดไป เพื่อให้พี่คนอื่นรู้เรื่องต่อได้"
+		href="/students/care-notes/"
+	/>
+	<LinkCard
+		title="แผนน้องไม่เวิร์ก ต้องปรับ"
+		description="แก้ MyPath ของน้องโดยตรง หรือทำแผนสำรองไว้ก่อนแล้วค่อยสลับ"
+		href="/students/edit-plan/"
+	/>
+	<LinkCard
+		title="อยากมีแผนสำเร็จรูปไว้แจกน้อง"
+		description="สร้าง Path ของพี่ แล้วส่ง MyPath code ให้น้องเอาไปใช้"
+		href="/my-paths/create/"
+	/>
+	<LinkCard
+		title="น้องเข้าระบบไม่ได้"
+		description="สร้างลิงก์ตั้งรหัสผ่านใหม่ให้น้อง"
+		href="/students/account-help/"
+	/>
+	<LinkCard
+		title="อยากรู้ว่าน้องเห็นอะไร"
+		description="ทัวร์หน้าจอฝั่งน้อง ตั้งแต่สมัครจนถึงหน้า MyPath"
+		href="/student-view/overview/"
+	/>
+</CardGrid>
+
+## พี่ทำอะไรใน MyPath ได้บ้าง
+
+<CardGrid>
+	<Card title="Path ของพี่" icon="document">
+		สร้างแผนตัวอย่างไว้หลายแบบ เช่น สายวิศวะ สายสุขภาพ แล้วแจก code ให้น้อง
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="ดูแลน้อง" icon="star">
+		เห็นน้องทุกคน ดูแผน จดบันทึกการดูแล และปรับแผนให้น้องได้
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="ตอบคำถามน้อง" icon="information">
+		รู้ว่าน้องเห็นอะไรและกดอะไรได้ จะได้พาน้องทำทีละขั้นได้
 	</Card>
 </CardGrid>
+
+:::note[งานของ Admin ไม่อยู่ในคู่มือนี้]
+การแก้คอร์ส วันสอบ ค่าของ planner และการจัดการบัญชีพี่ เป็นงานของ Admin ถ้าเห็นข้อมูลหลักผิด ให้แจ้ง Admin
+:::

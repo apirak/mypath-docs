@@ -20,3 +20,7 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## This project
+
+Staff user manual (Thai) for MyPath-V3 (`../mypath-v3`). Before writing or capturing anything, read `ai-knowledge/README.md`: style, glossary, who sees which screen, screenshot capture (`pnpm capture`, needs MyPath-V3 at http://localhost:3333), and how to update release notes.
