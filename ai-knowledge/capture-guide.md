@@ -6,7 +6,7 @@
 
 - MyPath-V3 รันอยู่ที่ `http://localhost:3333` (ใน repo `../mypath-v3` รัน `pnpm dev`) และ DB dev มี seed แล้ว
 - บัญชีที่ใช้ถ่ายมาจาก seed (`mypath-v3/database/seeders/03_account_seeder.ts`) ข้อมูลทั้งหมดเป็นข้อมูลสมมติ
-  - `staff@example.com`: พี่ (role tutor) ใช้เป็นค่าเริ่มต้นของทุกรูป
+  - `staff@example.com`: พี่ (role member) ใช้เป็นค่าเริ่มต้นของทุกรูป
   - `student@example.com` (น้องเอ), `student2@example.com` (น้องบี), `student3@example.com` (น้องซี): ใช้ถ่ายมุมน้อง
   - รหัสผ่านของ seed อยู่ในไฟล์ seeder ไม่ต้องเขียนซ้ำในเอกสาร
 - **ห้ามใช้บัญชีจริงหรือข้อมูลน้องจริงเด็ดขาด** น้องส่วนใหญ่เป็นผู้เยาว์ (PDPA [DP-001])

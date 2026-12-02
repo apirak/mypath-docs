@@ -86,7 +86,7 @@ export const shots = [
 		path: '/create',
 		scroll: false,
 		arrows: [
-			{ locate: (p) => p.getByRole('combobox').first(), label: 'เลือกรอบสอบ' },
+			{ locate: text('เด็ก 70'), label: 'เลือกรอบสอบ' },
 			{ locate: btn('เพิ่มคณะเป้าหมาย'), label: 'เพิ่มคณะ' },
 		],
 	},
@@ -111,7 +111,10 @@ export const shots = [
 		viewport: tall,
 		scroll: false,
 		before: wizardTo(2),
-		arrows: [{ locate: text('มีคอร์ส'), label: 'วิชานี้มีคอร์ส' }],
+		arrows: [
+			{ locate: text('มีคอร์ส'), label: 'วิชานี้มีคอร์ส' },
+			{ locate: text('ใส่วิชาที่ไม่มีคอร์สลงในแผนด้วย'), label: 'ใส่วิชาไม่มีคอร์ส' },
+		],
 	},
 	{
 		name: 'my-paths/wizard-time',
@@ -129,9 +132,15 @@ export const shots = [
 		path: '/create',
 		viewport: tall,
 		scroll: false,
-		before: wizardTo(4),
+		before: async (p) => {
+			await wizardTo(4)(p);
+			// Warnings and the create button sit under the plan: scroll them in.
+			await p.getByRole('button', { name: 'สร้าง Path เพื่อเริ่มแก้ไข' }).scrollIntoViewIfNeeded();
+			await p.waitForTimeout(400);
+		},
 		arrows: [
 			{ locate: text('ควรรู้ก่อนสร้างแผน'), label: 'คำเตือน' },
+			{ locate: btn('สร้าง Path เพื่อเริ่มแก้ไข'), label: 'สร้าง' },
 		],
 	},
 	{
@@ -150,7 +159,10 @@ export const shots = [
 		path: (ctx) => ctx.path('ENG70'),
 		scroll: false,
 		before: click(btn('Code')),
-		arrows: [{ locate: btn('คัดลอก'), label: 'คัดลอกส่งน้อง' }],
+		arrows: [
+			{ locate: btn('คัดลอก'), label: 'คัดลอกส่งน้อง' },
+			{ locate: btn('เปลี่ยนรหัส code'), label: 'ตั้ง code เอง' },
+		],
 		clip: { x: 640, y: 0, width: 640, height: 420 },
 	},
 	{
@@ -173,6 +185,18 @@ export const shots = [
 			{ locate: btn('คอร์สในแผน') },
 			{ locate: text('ชั่วโมงเรียน/สัปดาห์', false) },
 		],
+	},
+	{
+		name: 'my-paths/course-panel',
+		path: (ctx) => ctx.path('ENG70'),
+		viewport: tall,
+		scroll: false,
+		before: async (p) => {
+			await click(text('All'))(p);
+			await click(btn('คอร์สในแผน'))(p);
+		},
+		// Arrow comes in flat from the empty header so it covers neither the panel text nor เสร็จ.
+		arrows: [{ head: '936,50', tail: '780,50', label: 'แสดงรหัสคอร์ส' }],
 	},
 	{
 		name: 'my-paths/study-calendar',
